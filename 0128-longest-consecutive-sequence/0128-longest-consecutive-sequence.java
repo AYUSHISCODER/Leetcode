@@ -5,18 +5,18 @@ class Solution {
             set.add(x);
         }
         int ans=0;
-        
-        for(int x : set){
-             if(!set.contains(x-1)){
-             int curr=x;
-             int len=1;
-             while(set.contains(curr+1)){
-                curr++;
-                len++;
-             }
-             ans=Math.max(ans,len);
+        for(int x: set){
+            if(!set.contains(x-1)){
+                int len=1;
+                int num=x;
 
-             }
+                while(set.contains(num+1)){
+                    len++;
+                    num++;
+                }
+               ans=Math.max(ans,len);
+
+            }
         }
         return ans;
     }
