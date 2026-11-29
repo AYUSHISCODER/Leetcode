@@ -1,29 +1,18 @@
 class Solution {
     public int numberOfSubarrays(int[] nums, int k) {
-        return fun(nums,k)-fun(nums,k-1);
-     
-}
-  public int fun(int[]nums,int k){
-    int left=0;
-    int count=0;
-    int odd=0;
-    
-    for(int right=0;right<nums.length;right++){
+        HashMap<Integer,Integer> map=new HashMap<>();
+        int odd=0;
+        int result=0;
+        map.put(0,1);
+        for(int num: nums){
+            if(num% 2!=0){
+                odd++;
+                 
 
-      if(nums[right]%2 !=0){
-        odd++;
-      }
-      while(odd>k){
-        
-        if(nums[left]%2!=0){
-            odd--;
+            }
+            result+=map.getOrDefault((odd-k),0);
+            map.put(odd,map.getOrDefault(odd,0)+1);
         }
-        left++;
-      }
-      count+=right-left+1;
-
+        return result;
     }
-    return count;
-  }
- 
 }
